@@ -1,6 +1,6 @@
 #!/bin/bash
 # Same default as run-docker-compose.sh when SATOSA_HOSTNAME is unset or empty
-DEFAULT_SATOSA_HOSTNAME="iam-proxy-italia.example.org"
+DEFAULT_SATOSA_HOSTNAME="spid-demo.herald.cloud"
 export SATOSA_HOSTNAME="${SATOSA_HOSTNAME:-$DEFAULT_SATOSA_HOSTNAME}"
 
 function help {

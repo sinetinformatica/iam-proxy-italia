@@ -27,7 +27,7 @@ def _get_test_client() -> dict:
     client_id = os.environ.get("OIDC_RP_DEMO_CLIENT_ID", "jbxedfmfyc")
     op_base = os.environ.get(
         "OIDC_RP_DEMO_OP_BASE_URL",
-        os.environ.get("SATOSA_BASE", "https://iam-proxy-italia.example.org"),
+        os.environ.get("SATOSA_BASE", "https://spid-demo.herald.cloud"),
     )
     redirect_uri = os.environ.get(
         "OIDC_RP_DEMO_REDIRECT_URI", "http://localhost:8090/authz_cb/satosa"

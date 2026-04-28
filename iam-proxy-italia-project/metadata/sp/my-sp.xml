@@ -1,0 +1,83 @@
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"
+    xmlns:spid="https://spid.gov.it/saml-extensions" entityID="https://h2o-wp-kb.ambientedemo.cloud"
+    ID="https___h2o-wp-kb_ambientedemo_cloud">
+    <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+        <ds:SignedInfo>
+            <ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" />
+            <ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" />
+            <ds:Reference URI="#https___h2o-wp-kb_ambientedemo_cloud">
+                <ds:Transforms>
+                    <ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" />
+                    <ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" />
+                </ds:Transforms>
+                <ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" />
+                <ds:DigestValue>EW+1qamlGQsGO2YSgaBLpQMVLoi8pnFeeWOT7M5lk9g=</ds:DigestValue>
+            </ds:Reference>
+        </ds:SignedInfo>
+        <ds:SignatureValue>
+            aR1vcfE/TQpE9iKGiwrwIm5+meODNmyNkhQKPSZdze7x8xIBL1ETcP66CP3l4BvW6UusMV0YH0NNa9qmUIxziIqxUd8xd/tEkftg+oIyKcWLnW/xNs50SODeyC9xgy9ibV3vOuaba6JvsOpdHIu5UVJidxWenUEe/yg9u0mmz1cwTkHee3et2g8NiSB83k8dWu4w3RhWq43ycIdga+eovwRXOiQ1bHOE6bRkcNiL4OSmT3INAQaKa91OJ05lks/TGb1r7pcZa2kNkx9zQPGN/TzhErDc6DjnaJF0WWH3ZNCB8ydjb7cTptJ41EDBIRqifg0RJT0Cpzcr2PEDKmR1kQ==</ds:SignatureValue>
+        <ds:KeyInfo>
+            <ds:X509Data>
+                <ds:X509Certificate>
+                    MIIEVTCCAz2gAwIBAgII52V8DyFNsAAwDQYJKoZIhvcNAQELBQAwgb8xCzAJBgNVBAYTAklUMQ8wDQYDVQQIDAZNaWxhbm8xFzAVBgNVBAcMDkNlcnJvIE1hZ2dpb3JlMRkwFwYDVQQKDBBDb211bmUgZGkgU2hpZWxkMRkwFwYDVQQLDBBDb211bmUgZGkgU2hpZWxkMSUwIwYDVQQDDBxoMm8td3Ata2IuYW1iaWVudGVkZW1vLmNsb3VkMSkwJwYJKoZIhvcNAQkBFhpzaGllbGRAc2luZXRpbmZvcm1hdGljYS5pdDAeFw0yMzEyMTMxMDA1NTBaFw00MzEyMTIxMDA1NTBaMIG/MQswCQYDVQQGEwJJVDEPMA0GA1UECAwGTWlsYW5vMRcwFQYDVQQHDA5DZXJybyBNYWdnaW9yZTEZMBcGA1UECgwQQ29tdW5lIGRpIFNoaWVsZDEZMBcGA1UECwwQQ29tdW5lIGRpIFNoaWVsZDElMCMGA1UEAwwcaDJvLXdwLWtiLmFtYmllbnRlZGVtby5jbG91ZDEpMCcGCSqGSIb3DQEJARYac2hpZWxkQHNpbmV0aW5mb3JtYXRpY2EuaXQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDPTbKO8UiwgHaaFZxz8mfZU0hECpK9jJMleJ/Ey8bPK9rQ0S69jCz2zZRE1NXGW15qOV6cln7aKbSr8QUwQ2R39i+TZ71oKrqEL3kMK9x95NowXYC47kZerhJChNdPE+K1AYV8XqvhrtGk8SWWfFWZsw4suE7IaiQAvq6omFXS0PiBNlaLVNXlgKjhC/AcTuBkjB4HRlhp1kx336SzUE/jWceYq56Ki7kfDSvxPsa5kUH9EIV4PNhkGaF6f3OKdMrzKKvLPbbf3iIhc8rD8vVUzcWXHoBK0Zi1U/EnklxKA9UYgY1elDeV07j/ycac8Aa+Ix+APVsWUk+qCC9P2+TrAgMBAAGjUzBRMB0GA1UdDgQWBBTTLgZv1NvtCCzALU/h0AsTTiulUDAfBgNVHSMEGDAWgBTTLgZv1NvtCCzALU/h0AsTTiulUDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQAYGNdGZa/KNTsl6KSzTORAActwHu0BLxITUxp+5mSlIqSK64y7toNddBLH8hU4ytj7NjAjSnhXSy+lT66CQRtYHy5IlztxRLp4CPYw8eG5QIe3/DCdfD0irn6EYQi2HsJcn8qUYmsilUrPE73m2eFuvBZ2Ac2MArY8rv8R4d5/ogGg/9OY5dGxHEUp4Nf8DgglNLxF8AcKrgX2VuxOjYl0vjS9rfyKaWswau10rTP+RjM8dcx/gFmkK5HXrSE7Fg2XsAcy/i82tPWdtAXS3BnVMJAiYscidDqOsgZ2JqjynMpErpBKwWLgIimApIt+RnSdldgk0EeSXtwR/n4MK9Gt</ds:X509Certificate>
+            </ds:X509Data>
+        </ds:KeyInfo>
+    </ds:Signature>
+    <md:SPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"
+        AuthnRequestsSigned="true" WantAssertionsSigned="true">
+        <!-- SHIELD -->
+        <md:KeyDescriptor use="signing">
+            <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+                <ds:X509Data>
+                    <ds:X509Certificate>
+                        MIIEVTCCAz2gAwIBAgII52V8DyFNsAAwDQYJKoZIhvcNAQELBQAwgb8xCzAJBgNVBAYTAklUMQ8wDQYDVQQIDAZNaWxhbm8xFzAVBgNVBAcMDkNlcnJvIE1hZ2dpb3JlMRkwFwYDVQQKDBBDb211bmUgZGkgU2hpZWxkMRkwFwYDVQQLDBBDb211bmUgZGkgU2hpZWxkMSUwIwYDVQQDDBxoMm8td3Ata2IuYW1iaWVudGVkZW1vLmNsb3VkMSkwJwYJKoZIhvcNAQkBFhpzaGllbGRAc2luZXRpbmZvcm1hdGljYS5pdDAeFw0yMzEyMTMxMDA1NTBaFw00MzEyMTIxMDA1NTBaMIG/MQswCQYDVQQGEwJJVDEPMA0GA1UECAwGTWlsYW5vMRcwFQYDVQQHDA5DZXJybyBNYWdnaW9yZTEZMBcGA1UECgwQQ29tdW5lIGRpIFNoaWVsZDEZMBcGA1UECwwQQ29tdW5lIGRpIFNoaWVsZDElMCMGA1UEAwwcaDJvLXdwLWtiLmFtYmllbnRlZGVtby5jbG91ZDEpMCcGCSqGSIb3DQEJARYac2hpZWxkQHNpbmV0aW5mb3JtYXRpY2EuaXQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDPTbKO8UiwgHaaFZxz8mfZU0hECpK9jJMleJ/Ey8bPK9rQ0S69jCz2zZRE1NXGW15qOV6cln7aKbSr8QUwQ2R39i+TZ71oKrqEL3kMK9x95NowXYC47kZerhJChNdPE+K1AYV8XqvhrtGk8SWWfFWZsw4suE7IaiQAvq6omFXS0PiBNlaLVNXlgKjhC/AcTuBkjB4HRlhp1kx336SzUE/jWceYq56Ki7kfDSvxPsa5kUH9EIV4PNhkGaF6f3OKdMrzKKvLPbbf3iIhc8rD8vVUzcWXHoBK0Zi1U/EnklxKA9UYgY1elDeV07j/ycac8Aa+Ix+APVsWUk+qCC9P2+TrAgMBAAGjUzBRMB0GA1UdDgQWBBTTLgZv1NvtCCzALU/h0AsTTiulUDAfBgNVHSMEGDAWgBTTLgZv1NvtCCzALU/h0AsTTiulUDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQAYGNdGZa/KNTsl6KSzTORAActwHu0BLxITUxp+5mSlIqSK64y7toNddBLH8hU4ytj7NjAjSnhXSy+lT66CQRtYHy5IlztxRLp4CPYw8eG5QIe3/DCdfD0irn6EYQi2HsJcn8qUYmsilUrPE73m2eFuvBZ2Ac2MArY8rv8R4d5/ogGg/9OY5dGxHEUp4Nf8DgglNLxF8AcKrgX2VuxOjYl0vjS9rfyKaWswau10rTP+RjM8dcx/gFmkK5HXrSE7Fg2XsAcy/i82tPWdtAXS3BnVMJAiYscidDqOsgZ2JqjynMpErpBKwWLgIimApIt+RnSdldgk0EeSXtwR/n4MK9Gt</ds:X509Certificate>
+                </ds:X509Data>
+            </ds:KeyInfo>
+        </md:KeyDescriptor>
+        <!-- END SHIELD -->
+        <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+            Location="https://h2o-wp-kb.ambientedemo.cloud/login-bo/?spid_sso=out" />
+        <md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:transient</md:NameIDFormat>
+        <md:AssertionConsumerService index="0" isDefault="true"
+            Location="https://h2o-wp-kb.ambientedemo.cloud/login-bo/?spid_sso=in"
+            Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" />
+        <md:AttributeConsumingService index="0">
+            <md:ServiceName xml:lang="it">Set 0</md:ServiceName>
+            <md:RequestedAttribute Name="gender" />
+            <md:RequestedAttribute Name="companyName" />
+            <md:RequestedAttribute Name="registeredOffice" />
+            <md:RequestedAttribute Name="fiscalNumber" />
+            <md:RequestedAttribute Name="ivaCode" />
+            <md:RequestedAttribute Name="idCard" />
+            <md:RequestedAttribute Name="spidCode" />
+            <md:RequestedAttribute Name="name" />
+            <md:RequestedAttribute Name="familyName" />
+            <md:RequestedAttribute Name="placeOfBirth" />
+            <md:RequestedAttribute Name="countyOfBirth" />
+            <md:RequestedAttribute Name="dateOfBirth" />
+            <md:RequestedAttribute Name="mobilePhone" />
+            <md:RequestedAttribute Name="email" />
+            <md:RequestedAttribute Name="address" />
+            <md:RequestedAttribute Name="expirationDate" />
+            <md:RequestedAttribute Name="digitalAddress" />
+            <md:RequestedAttribute Name="domicileStreetAddress" />
+            <md:RequestedAttribute Name="domicilePostalCode" />
+            <md:RequestedAttribute Name="domicileMunicipality" />
+            <md:RequestedAttribute Name="domicileProvince" />
+            <md:RequestedAttribute Name="domicileNation" />
+        </md:AttributeConsumingService>
+    </md:SPSSODescriptor>
+    <md:Organization>
+        <md:OrganizationName xml:lang="it">Comune di Shield</md:OrganizationName>
+        <md:OrganizationDisplayName xml:lang="it">Comune di Shield</md:OrganizationDisplayName>
+        <md:OrganizationURL xml:lang="it">https://h2o-wp-kb.ambientedemo.cloud</md:OrganizationURL>
+    </md:Organization>
+    <md:ContactPerson contactType="other">
+        <md:Extensions>
+            <spid:IPACode>c_111</spid:IPACode>
+            <spid:Public />
+        </md:Extensions>
+        <md:EmailAddress>shield@sinetinformatica.it</md:EmailAddress>
+        <md:TelephoneNumber>+393316686754</md:TelephoneNumber>
+    </md:ContactPerson>
+</md:EntityDescriptor>

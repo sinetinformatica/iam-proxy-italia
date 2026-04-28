@@ -23,18 +23,17 @@ example_sp/djangosaml2_sp/sqlite3.db
 iam-proxy-italia-project-demo-examples/djangosaml2_sp/sqlite3.db
 project/*
 docker-example/*
-Docker-compose/wallet-instance-demo/
-Docker-compose/iam-proxy-italia-project/*
-Docker-compose/djangosaml2_sp/*
-Docker-compose/mongo/db/*
-Docker-compose/nginx/html/static/*
-Docker-compose/certbot/live/localhost
-Docker-compose/certbot/live/iam-proxy-italia.example.org
-Docker-compose/certbot/live/*
 Docker-compose/.env
-Docker-compose/eudi-wallet-it-python
-Docker-compose/wwwallet
-Docker-compose/spid_cie_oidc_django
+Docker-compose/mongo/db
+
+Docker-compose/djangosaml2_sp/
+Docker-compose/iam-proxy-italia-project/
+Docker-compose/spid_cie_oidc_django/
+Docker-compose/nginx/html/static/
+Docker-compose/*pem
+Docker-compose/certbot/archive
+Docker-compose/certbot/live
+
 # PyCharm
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
@@ -64,4 +63,3 @@ coverage.xml
 # Static assets (Bootstrap Italia via npm)
 iam-proxy-italia-project/static/node_modules/
 .venv*
-iam-proxy-italia-project/static/static

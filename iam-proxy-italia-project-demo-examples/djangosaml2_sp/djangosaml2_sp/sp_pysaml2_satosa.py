@@ -10,7 +10,7 @@ from saml2.sigver import get_xmlsec_binary
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-BASE = 'http://localhost:8000'
+BASE = 'http://spid-demo.herald.cloud:8000'
 BASE_URL = '{}/saml2'.format(BASE)
 
 LOGIN_URL = '/saml2/login/'
@@ -128,7 +128,7 @@ SAML_CONFIG = {
               #  "url": "http://idp1.testunical.it:9000/idp/aa/metadata/",
               #  },
             # {
-             # 'url': 'https://iam-proxy-italia.example.org/Saml2IDP/metadata',
+             # 'url': 'https://spid-demo.herald.cloud/Saml2IDP/metadata',
              # only for test purpose !
              # "disable_ssl_certificate_validation": True,
              # }

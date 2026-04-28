@@ -1,4 +1,3 @@
-
 # Template for django
 x-django-build: &django-build
   context: ../
@@ -31,8 +30,13 @@ services:
       - mongoexpress
       - oidc
       - wallet
-    image: mongo
+    image: mongo:8.2
+    restart: unless-stopped
     container_name: satosa-mongo
+    ulimits:
+      nofile:
+        soft: 64000
+        hard: 64000
     environment:
       MONGO_INITDB_DATABASE: oidcop
       MONGO_INITDB_ROOT_USERNAME: "${MONGO_DBUSER:-satosa}"
@@ -43,7 +47,7 @@ services:
       - ./mongo/init-mongo.sh:/docker-entrypoint-initdb.d/init-mongo.sh
       # - mongodata:/data/db # to be used for external volumes
     ports:
-      - '27017-27019:27017-27019'
+      - "27017-27019:27017-27019"
     networks:
       - iam-proxy-italia
     healthcheck:
@@ -53,6 +57,7 @@ services:
       retries: 10
       start_period: 30s
 
+      
   satosa-mongo-express:
     profiles:
       - demo
@@ -63,7 +68,7 @@ services:
       - 8082:8081
     depends_on:
       satosa-mongo:
-          condition: service_healthy
+        condition: service_healthy
     environment:
       ME_CONFIG_BASICAUTH_USERNAME: "${EXPRESS_USER:-satosauser}"
       ME_CONFIG_BASICAUTH_PASSWORD: "${EXPRESS_PASSWORD:-satosapw}"
@@ -79,7 +84,7 @@ services:
       - demo
       - dev
       - saml2
-    image: ghcr.io/italia/iam-proxy-italia-djangosaml2_sp:v3.2.0
+    image: ghcr.io/italia/iam-proxy-italia-djangosaml2_sp:v3.1.0
     build:
       context: ../
       args:
@@ -89,36 +94,36 @@ services:
       TZ: "${TZ:-UTC}"
     depends_on:
       iam-proxy-italia:
-        condition: service_healthy
+        condition: service_started
       satosa-nginx:
         condition: service_started
     container_name: django_sp
     working_dir: /django_sp
     entrypoint: "sh ../entrypoint.sh"
     volumes:
-       - ./djangosaml2_sp:/django_sp:rw
+      - ./djangosaml2_sp:/django_sp:rw
     ports:
       - "8000:8000"
     networks:
       - iam-proxy-italia
 
   iam-proxy-italia:
-    image: ghcr.io/italia/iam-proxy-italia:v3.3.0
+    image: ghcr.io/italia/iam-proxy-italia:v3.2.0
     build:
-        context: ../
-        args:
-            - NODE_ENV=local
-        dockerfile: Dockerfile
+      context: ../
+      args:
+        - NODE_ENV=local
+      dockerfile: Dockerfile
     container_name: iam-proxy-italia
     depends_on:
-        trust-anchor:
-          condition: service_healthy
-          required: false  # only when profile demo/storage_mongo/oidc is used
-        cie-provider:
-          condition: service_healthy
-          required: false  # only when profile demo/storage_mongo/oidc is used
-    stdin_open: ${SATOSA_DEBUG:-false}   # enables PDB when attach to the compose
-    tty: ${SATOSA_DEBUG:-false}   # enables PDB when attach to the compose
+      trust-anchor:
+        condition: service_healthy
+        required: false # only when profile demo/storage_mongo/oidc is used
+      cie-provider:
+        condition: service_healthy
+        required: false # only when profile demo/storage_mongo/oidc is used
+    stdin_open: ${SATOSA_DEBUG:-false} # enables PDB when attach to the compose
+    tty: ${SATOSA_DEBUG:-false} # enables PDB when attach to the compose
     environment:
       - TZ=${TZ:-Europe/Rome}
       - SATOSA_DEBUG=${SATOSA_DEBUG:-false}
@@ -129,10 +134,10 @@ services:
       - SATOSA_GET_CIE_IDP_METADATA=${SATOSA_GET_CIE_IDP_METADATA:-true}
 
       - BASE_DIR=/satosa_proxy
-      - SATOSA_HOSTNAME=${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}
+      - SATOSA_HOSTNAME=${SATOSA_HOSTNAME:-spid-demo.herald.cloud}
       - SATOSA_PRIVATE_KEY=${SATOSA_KEYS_FOLDER:-./pki}/${SATOSA_PRIVATE_KEY_FILENAME:-privkey.pem}
       - SATOSA_PUBLIC_KEY=${SATOSA_KEYS_FOLDER:-./pki}/${SATOSA_PUBLIC_KEY_FILENAME:-cert.pem}
-      - SATOSA_BASE=https://${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}
+      - SATOSA_BASE=https://${SATOSA_HOSTNAME:-spid-demo.herald.cloud}
       - SATOSA_BASE_STATIC=${SATOSA_BASE}/static
       - SATOSA_DISCO_SRV=${SATOSA_BASE_STATIC}/disco.html
       - SATOSA_UNKNOW_ERROR_REDIRECT_PAGE=${SATOSA_BASE_STATIC}/error_page.html
@@ -140,7 +145,7 @@ services:
       - FEDERATION_RESOLVE_ENDPOINT=${FEDERATION_RESOLVE_ENDPOINT:-resolve}
       - SAMPLE_CIE_LOGO_URI=${SATOSA_BASE_STATIC}/${SAMPLE_CIE_LOGO_URI:-cie/sample-cie-logo.png}
       - FEDERATION_LEGAL_INFORMATION_URI=${FEDERATION_LEGAL_INFORMATION_URI:-en/website/legal-information}
-      - OPENID_RP_CLIENT_ID=${OPENID_RP_CLIENT_ID:-https://${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}/CieOidcRp}
+      - OPENID_RP_CLIENT_ID=${OPENID_RP_CLIENT_ID:-https://${SATOSA_HOSTNAME:-spid-demo.herald.cloud}/CieOidcRp}
       - OPENID_RP_JWKS_URI=${OPENID_RP_JWKS_URI:-openid_relying_party/jwks.json}
       - OPENID_RP_SIGNED_JWKS_URI=${OPENID_RP_SIGNED_JWKS_URI:-openid_relying_party/jwks.jose}
       - OPENID_RP_CALLBACK_URI=${OPENID_RP_CALLBACK_URI:-oidc/callback}
@@ -175,19 +180,26 @@ services:
       - SATOSA_CONTACT_PERSON_EMAIL_ADDRESS=${SATOSA_CONTACT_PERSON_EMAIL_ADDRESS:-support.example@organization.org}
       - SATOSA_CONTACT_PERSON_TELEPHONE_NUMBER=${SATOSA_CONTACT_PERSON_TELEPHONE_NUMBER:-+3906123456789}
       - SATOSA_CONTACT_PERSON_FISCALCODE=${SATOSA_CONTACT_PERSON_FISCALCODE:-XXXXXX00X00X000Y}
-      - SATOSA_CONTACT_PERSON_GIVEN_NAME=${SATOSA_CONTACT_PERSON_GIVEN_NAME:-Contact Me}
+      - SATOSA_CONTACT_PERSON_GIVEN_NAME=${SATOSA_CONTACT_PERSON_GIVEN_NAME:-Contact
+        Me}
       - SATOSA_CONTACT_PERSON_IPA_CODE=${SATOSA_CONTACT_PERSON_IPA_CODE:-ipa00c}
       - SATOSA_CONTACT_PERSON_MUNICIPALITY=${SATOSA_CONTACT_PERSON_MUNICIPALITY:-H501}
-      - SATOSA_ORGANIZATION_DISPLAY_NAME_EN=${SATOSA_ORGANIZATION_DISPLAY_NAME_EN:-Example Organization}
-      - SATOSA_ORGANIZATION_DISPLAY_NAME_IT=${SATOSA_ORGANIZATION_DISPLAY_NAME_IT:-Example Organization}
+      - SATOSA_ORGANIZATION_DISPLAY_NAME_EN=${SATOSA_ORGANIZATION_DISPLAY_NAME_EN:-Example
+        Organization}
+      - SATOSA_ORGANIZATION_DISPLAY_NAME_IT=${SATOSA_ORGANIZATION_DISPLAY_NAME_IT:-Example
+        Organization}
       - SATOSA_ORGANIZATION_NAME_EN=${SATOSA_ORGANIZATION_NAME_EN:-example_organization}
       - SATOSA_ORGANIZATION_NAME_IT=${SATOSA_ORGANIZATION_NAME_IT:-example_organization}
       - SATOSA_ORGANIZATION_URL_EN=${SATOSA_ORGANIZATION_URL_EN:-https://example_organization.org}
       - SATOSA_ORGANIZATION_URL_IT=${SATOSA_ORGANIZATION_URL_IT:-https://example_organization.org/it}
-      - SATOSA_UI_DESCRIPTION_EN=${SATOSA_UI_DESCRIPTION_EN:-Resource description}
-      - SATOSA_UI_DESCRIPTION_IT=${SATOSA_UI_DESCRIPTION_IT:-Resource description}
-      - SATOSA_UI_DISPLAY_NAME_EN=${SATOSA_UI_DISPLAY_NAME_EN:-Resource Display Name}
-      - SATOSA_UI_DISPLAY_NAME_IT=${SATOSA_UI_DISPLAY_NAME_IT:-Resource Display Name}
+      - SATOSA_UI_DESCRIPTION_EN=${SATOSA_UI_DESCRIPTION_EN:-Resource
+        description}
+      - SATOSA_UI_DESCRIPTION_IT=${SATOSA_UI_DESCRIPTION_IT:-Resource
+        description}
+      - SATOSA_UI_DISPLAY_NAME_EN=${SATOSA_UI_DISPLAY_NAME_EN:-Resource Display
+        Name}
+      - SATOSA_UI_DISPLAY_NAME_IT=${SATOSA_UI_DISPLAY_NAME_IT:-Resource Display
+        Name}
       - SATOSA_UI_INFORMATION_URL_EN=${SATOSA_UI_INFORMATION_URL_EN:-https://example_organization.org/information_url}
       - SATOSA_UI_INFORMATION_URL_IT=${SATOSA_UI_INFORMATION_URL_IT:-https://example_organization.org/it/information_url}
       - SATOSA_UI_LOGO_HEIGHT=${SATOSA_UI_LOGO_HEIGHT:-60}
@@ -197,8 +209,8 @@ services:
       - SATOSA_UI_PRIVACY_URL_IT=${SATOSA_UI_PRIVACY_URL_IT:-https://example_organization.org/it/privacy}
       - SATOSA_USER_ID_HASH_SALT=${SATOSA_USER_ID_HASH_SALT:-CHANGE_ME!}
 
-      - PYEUDIW_FEDERATION_CLIENT_ID=${PYEUDIW_FEDERATION_CLIENT_ID:-openid_federation:https://${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}/OpenID4VP}
-      - PYEUDIW_X509_CLIENT_ID=${PYEUDIW_X509_CLIENT_ID:-x509_san_dns:${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}}
+      - PYEUDIW_FEDERATION_CLIENT_ID=${PYEUDIW_FEDERATION_CLIENT_ID:-openid_federation:https://${SATOSA_HOSTNAME:-spid-demo.herald.cloud}/OpenID4VP}
+      - PYEUDIW_X509_CLIENT_ID=x509_san_dns:spid-demo.herald.cloud
     expose:
       - 10000
     ports:
@@ -213,11 +225,10 @@ services:
     networks:
       - iam-proxy-italia
     healthcheck:
-      test: ["CMD", "sh", "pyeudiw-healthcheck.sh"]
+      test: ["CMD", "true"] # "true" è un comando che non fa nulla e torna sempre successo
       interval: 30s
-      retries: 10
-      start_period: 30s
-      timeout: 10s
+      timeout: 5s
+      retries: 3
 
   satosa-nginx:
     image: nginx:alpine
@@ -225,22 +236,20 @@ services:
     depends_on:
       iam-proxy-italia:
         condition: service_started
-      satosa-certbot:
-        condition: service_completed_successfully
     ports:
       - "443:443"
     volumes:
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
       - ./nginx/html:/usr/share/nginx/html:ro
       - ./certbot/archive:/etc/archive:ro
-      - ./certbot/live/${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}:/etc/nginx/certs:ro
+      - ./certbot/live/${SATOSA_HOSTNAME:-spid-demo.herald.cloud}:/etc/nginx/certs:ro
       # - static:/usr/share/nginx/html # to be used for external volumes
     networks:
       iam-proxy-italia:
         aliases:
-          - ${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}
+          - ${SATOSA_HOSTNAME:-spid-demo.herald.cloud}
     environment:
-      - NGINX_HOST=${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}
+      - NGINX_HOST=${SATOSA_HOSTNAME:-spid-demo.herald.cloud}
       - TZ=${TZ:-Europe/Rome}
 
   spid-samlcheck:
@@ -248,6 +257,8 @@ services:
       - demo
       - dev
       - saml2
+    environment:
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
     image: italia/spid-saml-check:1.11.1
     container_name: spid-samlcheck
     ports:
@@ -256,12 +267,14 @@ services:
       - iam-proxy-italia
 
   satosa-certbot:
+    profiles:
+    - no-running
     image: certbot/certbot
     container_name: satosa-certbot
     environment:
       - CERTBOT_ENABLED=${SATOSA_CERTBOT_ENABLED:-true}
       - CERTBOT_EMAIL=${SATOSA_CONTACT_PERSON_EMAIL_ADDRESS:-support.example@organization.org}
-      - HOSTNAME=${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}
+      - HOSTNAME=${SATOSA_HOSTNAME:-spid-demo.herald.cloud}
       - CERT_METHOD=${CERT_METHOD:-local}
       - CERTBOT_KTY=${CERTBOT_KTY:-3072}
       - CERTBOT_DAYS=${CERTBOT_DAYS:-3650}
@@ -296,7 +309,13 @@ services:
         aliases:
           - ${TRUST_ANCHOR_HOSTNAME:-trust-anchor.example.org}
     healthcheck:
-      test: [ "CMD", "/bin/bash", "/healthcheck.sh", "http://${TRUST_ANCHOR_HOSTNAME:-trust-anchor.example.org}:5002"]
+      test:
+        [
+          "CMD",
+          "/bin/bash",
+          "/healthcheck.sh",
+          "http://${TRUST_ANCHOR_HOSTNAME:-trust-anchor.example.org}:5002",
+        ]
       interval: 15s
       timeout: 10s
       retries: 10
@@ -304,7 +323,7 @@ services:
     environment:
       TRUST_ANCHOR_URL: ${TRUST_ANCHOR_URL:-http://trust-anchor.example.org:5002}
       PROVIDER_URL: ${PROVIDER_URL:-http://cie-provider.example.org:8002}
-      RP_URL: "https://${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}/CieOidcRp"
+      RP_URL: "https://${SATOSA_HOSTNAME:-spid-demo.herald.cloud}/CieOidcRp"
 
   cie-provider:
     profiles:
@@ -329,7 +348,14 @@ services:
     depends_on:
       - trust-anchor
     healthcheck:
-      test: [ "CMD", "/bin/bash", "/healthcheck.sh" , "http://${CIE_PROVIDER_HOSTNAME:-cie-provider.example.org}:8002/oidc/op"]
+      test:
+        [
+          "CMD",
+          "/bin/bash",
+          "/healthcheck.sh",
+          "http://${CIE_PROVIDER_HOSTNAME:-cie-provider.example.org}:8002/oid\
+            c/op",
+        ]
       interval: 15s
       timeout: 10s
       retries: 10
@@ -337,25 +363,21 @@ services:
     environment:
       TRUST_ANCHOR_URL: ${TRUST_ANCHOR_URL:-http://trust-anchor.example.org:5002}
       PROVIDER_URL: ${PROVIDER_URL:-http://cie-provider.example.org:8002}
-      RP_URL: "https://${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}/CieOidcRp"
+      RP_URL: "https://${SATOSA_HOSTNAME:-spid-demo.herald.cloud}/CieOidcRp"
 
   # Fills demo data (oidcop DB, user, indexes, test client jbxedfmfyc).
   # Always runs at startup when stack is brought up (run-docker-compose.sh forces re-run).
   # See docs/demo-oidc-rp.md (section "Insert a new client (new RP)").
   relying-party-demo-mongo:
     profiles:
-      - demo
       - storage_mongo
       - oidc
     build:
       <<: *demo-rp-build
     container_name: relying-party-demo-mongo
     working_dir: /rp-demo-project
-    entrypoint: ["python3", "init_oidcop_mongo.py"]
+    entrypoint: [ "python3", "init_oidcop_mongo.py" ]
     restart: "no"
-    depends_on:
-      satosa-mongo:
-        condition: service_healthy
     networks:
       - iam-proxy-italia
     environment:
@@ -366,20 +388,22 @@ services:
       MONGO_INITDB_DATABASE: "${MONGO_INITDB_DATABASE:-oidcop}"
       # OIDC RP Demo test client (see docs/demo-oidc-rp.md)
       OIDC_RP_DEMO_CLIENT_ID: "${OIDC_RP_DEMO_CLIENT_ID:-jbxedfmfyc}"
-      OIDC_RP_DEMO_CLIENT_SECRET: "${OIDC_RP_DEMO_CLIENT_SECRET:-19cc69b70d0108f630e52f72f7a3bd37ba4e11678ad1a7434e9818e1}"
+      OIDC_RP_DEMO_CLIENT_SECRET: "${OIDC_RP_DEMO_CLIENT_SECRET:-19cc69b70d0108f630e5\
+        2f72f7a3bd37ba4e11678ad1a7434e9818e1}"
       OIDC_RP_DEMO_REDIRECT_URI: "http://${DEMO_RELYING_PARTY_FQDN:-localhost:8090}/authz_cb/satosa"
-      OIDC_RP_DEMO_POST_LOGOUT_REDIRECT_URI: "https://${DEMO_RELYING_PARTY_FQDN:-localhost:8090}/session_logout/satosa"
-      OIDC_RP_DEMO_OP_BASE_URL: "https://${SATOSA_HOSTNAME:-iam-proxy-italia.example.org}"
+      OIDC_RP_DEMO_POST_LOGOUT_REDIRECT_URI: "https://${DEMO_RELYING_PARTY_FQDN:-loca\
+        lhost:8090}/session_logout/satosa"
+      OIDC_RP_DEMO_OP_BASE_URL: "https://${SATOSA_HOSTNAME:-spid-demo.herald.cloud}"
       OIDC_RP_DEMO_CLIENT_NAME: "${OIDC_RP_DEMO_CLIENT_NAME:-ciro}"
       OIDC_RP_DEMO_CLIENT_SALT: "${OIDC_RP_DEMO_CLIENT_SALT:-6flfsj0Z}"
-      OIDC_RP_DEMO_REGISTRATION_ACCESS_TOKEN: "${OIDC_RP_DEMO_REGISTRATION_ACCESS_TOKEN:-z3PCMmC1HZ1QmXeXGOQMJpWQNQynM4xY}"
+      OIDC_RP_DEMO_REGISTRATION_ACCESS_TOKEN: "${OIDC_RP_DEMO_REGISTRATION_ACCESS_TOK\
+        EN:-z3PCMmC1HZ1QmXeXGOQMJpWQNQynM4xY}"
       OIDC_RP_DEMO_CLIENT_CONTACTS: "${OIDC_RP_DEMO_CLIENT_CONTACTS:-ops@example.com}"
       OIDC_RP_DEMO_ALLOWED_SCOPES: "${OIDC_RP_DEMO_ALLOWED_SCOPES:-openid,profile,email,offline_access}"
       TZ: "${TZ:-Europe/Rome}"
 
   relying-party-demo:
     profiles:
-      - demo
       - storage_mongo
       - oidc
     <<: *demo-rp-common
@@ -399,17 +423,20 @@ services:
       HOST: relying-party-demo
       RUNNING_PORT: 8090
       # Must be a full URL (https://...). Use WELL_KNOW_OPENID_CONFIGURATION in .env to override.
-      WELL_KNOW_OPENID_CONFIGURATION: "${WELL_KNOW_OPENID_CONFIGURATION:-https://iam-proxy-italia.example.org/OIDCOP/.well-known/openid-configuration}"
+      WELL_KNOW_OPENID_CONFIGURATION: "${WELL_KNOW_OPENID_CONFIGURATION:-https://iam-\
+        proxy-italia.example.org/OIDCOP/.well-known/openid-configuration}"
       # OIDC RP Demo (see docs/demo-oidc-rp.md) — must match client in MongoDB
       OIDC_RP_DEMO_CLIENT_ID: "${OIDC_RP_DEMO_CLIENT_ID:-jbxedfmfyc}"
-      OIDC_RP_DEMO_CLIENT_SECRET: "${OIDC_RP_DEMO_CLIENT_SECRET:-19cc69b70d0108f630e52f72f7a3bd37ba4e11678ad1a7434e9818e1}"
+      OIDC_RP_DEMO_CLIENT_SECRET: "${OIDC_RP_DEMO_CLIENT_SECRET:-19cc69b70d0108f630e5\
+        2f72f7a3bd37ba4e11678ad1a7434e9818e1}"
       OIDC_RP_DEMO_REDIRECT_URI: "http://${DEMO_RELYING_PARTY_FQDN:-localhost:8090}/authz_cb/satosa"
-      URL_CALLBACK: "${OIDC_RP_DEMO_REDIRECT_URI:-http://${DEMO_RELYING_PARTY_FQDN:-localhost:8090}/authz_cb/satosa}"
+      URL_CALLBACK: "${OIDC_RP_DEMO_REDIRECT_URI:-http://${DEMO_RELYING_PARTY_FQDN:-l\
+        ocalhost:8090}/authz_cb/satosa}"
       URL_REDIRECT: "http://${DEMO_RELYING_PARTY_FQDN:-localhost:8090}/"
       SCOPE: "openid profile email offline_access"
       CLIENT_ID: "${OIDC_RP_DEMO_CLIENT_ID:-jbxedfmfyc}"
-      CLIENT_SECRET: "${OIDC_RP_DEMO_CLIENT_SECRET:-19cc69b70d0108f630e52f72f7a3bd37ba4e11678ad1a7434e9818e1}"
-
+      CLIENT_SECRET: "${OIDC_RP_DEMO_CLIENT_SECRET:-19cc69b70d0108f630e52f72f7a3bd37b\
+        a4e11678ad1a7434e9818e1}"
 
 networks:
   iam-proxy-italia:

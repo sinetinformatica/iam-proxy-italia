@@ -3,7 +3,7 @@
 cd "$(dirname "$0")"
 
 # Default when SATOSA_HOSTNAME is unset or empty (single place for the value)
-DEFAULT_SATOSA_HOSTNAME="iam-proxy-italia.example.org"
+DEFAULT_SATOSA_HOSTNAME="spid-demo.herald.cloud"
 export SATOSA_HOSTNAME="${SATOSA_HOSTNAME:-$DEFAULT_SATOSA_HOSTNAME}"
 export COMPOSE_PROFILES="${COMPOSE_PROFILES:-demo}"
 export SATOSA_CLEAN_DATA="${SATOSA_CLEAN_DATA:-false}"
@@ -135,11 +135,11 @@ function start {
   echo -e "=== Demo RP/SP — start the flow at ==="
   case "${COMPOSE_PROFILES}" in
     demo|*demo*)
-      echo -e "  SAML SP (djangosaml2_sp):  http://localhost:8000"
+      echo -e "  SAML SP (djangosaml2_sp):  http://spid-demo.herald.cloud:8000"
       echo -e "  OIDC RP demo:              http://localhost:8090"
       ;;
     dev|*saml2*)
-      echo -e "  SAML SP (djangosaml2_sp):  http://localhost:8000"
+      echo -e "  SAML SP (djangosaml2_sp):  http://spid-demo.herald.cloud:8000"
       ;;
     storage_mongo|*oidc*)
       echo -e "  OIDC RP demo:              http://localhost:8090"
@@ -154,7 +154,7 @@ function start {
     echo -e "\n"
     echo -e "spid-sp-test SPID metadata, requests and responses. \n"
     spid_sp_test --idp-metadata > ./iam-proxy-italia-project/metadata/idp/spid-sp-test.xml
-    spid_sp_test --metadata-url https://${SATOSA_HOSTNAME}/spidSaml2/metadata --authn-url "http://localhost:8000/saml2/login/?idp=https://${SATOSA_HOSTNAME}/Saml2IDP/metadata&next=/saml2/echo_attributes&idphint=https%3A%2F%2F${SATOSA_HOSTNAME}%3A8443" -ap spid_sp_test.plugins.authn_request.SatosaSaml2Spid --extra --debug ERROR -tr
+    spid_sp_test --metadata-url https://${SATOSA_HOSTNAME}/spidSaml2/metadata --authn-url "http://spid-demo.herald.cloud:8000/saml2/login/?idp=https://${SATOSA_HOSTNAME}/Saml2IDP/metadata&next=/saml2/echo_attributes&idphint=https%3A%2F%2F${SATOSA_HOSTNAME}%3A8443" -ap spid_sp_test.plugins.authn_request.SatosaSaml2Spid --extra --debug ERROR -tr
 
     echo -e "\n"
     echo -e "spid-sp-test CIE id metadata. \n"
