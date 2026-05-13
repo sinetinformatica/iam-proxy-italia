@@ -25,7 +25,7 @@ x-rp-demo-common: &demo-rp-common
 services:
   satosa-mongo:
     profiles:
-      - demo
+      - prod
       - storage_mongo
       - mongoexpress
       - oidc
@@ -60,7 +60,7 @@ services:
       
   satosa-mongo-express:
     profiles:
-      - demo
+      - prod
       - mongoexpress
     image: mongo-express
     container_name: satosa-mongo-express
@@ -81,7 +81,7 @@ services:
 
   django_sp:
     profiles:
-      - demo
+      - prod
       - dev
       - saml2
     image: ghcr.io/italia/iam-proxy-italia-djangosaml2_sp:v3.1.0
@@ -254,7 +254,7 @@ services:
 
   spid-samlcheck:
     profiles:
-      - demo
+      - prod
       - dev
       - saml2
     environment:
@@ -290,7 +290,7 @@ services:
 
   trust-anchor:
     profiles:
-      - demo
+      - prod
       - storage_mongo
       - oidc
     <<: *django-common
@@ -327,7 +327,7 @@ services:
 
   cie-provider:
     profiles:
-      - demo
+      - prod
       - storage_mongo
       - oidc
     <<: *django-common
@@ -415,7 +415,7 @@ services:
     networks:
       iam-proxy-italia:
         aliases:
-          - demo-rp.example.org
+          - prod-rp.example.org
     depends_on:
       iam-proxy-italia:
         condition: service_healthy
